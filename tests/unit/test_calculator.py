@@ -3,7 +3,7 @@ Unit Tests for Calculator
 Students start with 2 passing tests, then add more
 """
 import pytest
-from src.calculator import add, divide, subtract
+from src.calculator import add, divide, subtract,multiplication,division
 
 class TestBasicOperations:
     """Test basic arithmetic operations"""
@@ -41,4 +41,22 @@ class TestMultiplyDivideWithValidation:
         with pytest.raises(TypeError, match="Division requires numeric inputs"):
             divide("10", 2)
 
-# TODO: Students will add TestMultiplyDivide class
+class TestMultiplicationDivision:
+    """Test multiplication and division operations."""
+    
+    def test_multiply_positive_numbers(self):
+        """Test multiplying positive numbers."""
+        assert multiplication(4, 5) == 20
+        assert multiplication(7, 3) == 21
+    
+    def test_divide_positive_numbers(self):
+        """Test dividing positive numbers."""
+        assert division(10, 2) == 5
+        assert division(9, 3) == 3
+    
+    def test_divide_by_zero(self):
+        """Test division by zero raises ValueError."""
+        with pytest.raises(ValueError, match="Cannot divide by zero"):
+            division(10, 0)
+        with pytest.raises(ValueError, match="Cannot divide by zero"):
+            division(-5, 0)

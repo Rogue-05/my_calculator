@@ -10,6 +10,15 @@ def add(a, b):
 def subtract(a, b):
     """Subtract b from a"""
     return a - b
+def multiplication(a, b):
+    """Multiply two numbers"""
+    return a * b
+
+def division(a, b):
+    """Divide a by b with error handling for division by zero"""
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b    
 
 def multiply(a, b):
     """Multiply two numbers with input validation and logging."""
